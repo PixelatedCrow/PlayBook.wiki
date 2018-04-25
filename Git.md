@@ -35,6 +35,25 @@ Your branch should be kept up to date with develop by rebase and not merges see 
 git fetch -p
 git rebase origin/develop
 ```
-Any branchs with merge commits will not pass code review.
+Any branch's with merge commits will not pass code review.
+
+The develop branch should automatically deploy to the internal staging system when new commits are detected.
+
+## Release Branch
+
+Once the internal team are happy with the client's requests for work/bug fixes/etc a release branch can be created from develop
+
+The release name SHOULD be easily identifiable 
+
+e.g. **release/april_w3-First_working_version**
+
+```
+git checkout develop
+git pull
+git checkout -b feature/[date/name/sprintname]-(Summary)
+git push --set-upstream origin release/april_w3-First_working_version
+```
+
+This branch should be deployed to the release server (see CI docs for more details) and a pull request should be openned, a summary of any manaual work required for the deployment MUST be documented. 
 
 
