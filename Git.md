@@ -2,6 +2,8 @@
 
 We loosely base our practice of Git Flow
 
+***
+
 Each project MUST have two branches from the beginning
 
 - develop
@@ -24,12 +26,5 @@ Example
 ```
 git checkout -b feature/JIRA123-Add_contact_form
 ```
-
-
-
-
-
-
-
 
 
