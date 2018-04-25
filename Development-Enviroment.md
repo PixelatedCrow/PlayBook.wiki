@@ -1,6 +1,6 @@
 # IDE's
 
-> All developers MUST use a real IDE
+> MUST use a real IDE
 
 ### Explanation  
 
@@ -10,3 +10,8 @@ Text editors are not good enough, Even though you can install plug after pluging
 * Debugging support: because a debugger is way more powerful than putting dd() in your code!
 
 At the moment we only recommend PHPStorm. 
+
+# Debugging
+
+> MUST install and configure XDebug
+
