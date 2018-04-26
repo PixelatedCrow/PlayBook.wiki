@@ -63,6 +63,6 @@ The correct labels should be selected
 
 The Github Comment should cover what work has been done 
 
-![https://i.imgur.com/glKHTsa.png](PR example)
+![PR Example](https://i.imgur.com/glKHTsa.png)
 
 The branch should get deployed to a staging environment running on near live data. 
