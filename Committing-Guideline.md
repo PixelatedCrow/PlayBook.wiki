@@ -11,7 +11,7 @@
 Examples
 
 ```
-[Users] Password Reset System
+[Users] Self serve password reset system
 
 Enable Users to reset there own password via token
 * Form for requesting reset
