@@ -40,7 +40,6 @@ Any branch's with merge commits will not pass code review.
 The develop branch should automatically deploy to the internal staging system when new commits are detected.
 
 ## Release Branch
-
 Once the internal team are happy with the client's requests for work/bug fixes/etc a release branch can be created from develop
 
 The release name SHOULD be easily identifiable 
