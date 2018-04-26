@@ -29,3 +29,26 @@ On a feature branch mistakes that where introduced should be squashed into the c
 **Bad Example **
 ![Bad Example](https://i.imgur.com/2Andemg.png)
 
+### Methods to fix
+
+1) Amend
+If you wish to correct the previous commit with unstagged changes you can commit your changes to the previous commit. 
+```	
+git add .
+git commit --amend -C HEAD -S
+git push --force-with-lease
+```
+
+2) Rebase
+If you wish to do more complex fixes, for example, moving commit order. 
+
+Just the last two commits
+```
+git rebase @~2 -i
+```
+
+Your branch compared to remote develop
+```
+git rebase origin/develop -i
+```
+
