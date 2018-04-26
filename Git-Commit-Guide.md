@@ -22,7 +22,7 @@ Enable Users to reset there own password via token
 https://google.com
 ```
 
-## Squash mistakes
+# Squash mistakes
 
 **ONLY ON YOUR FEATURE BRANCH, NEVER ON DEVELOP OR MASTER**
 
@@ -35,7 +35,7 @@ The second commit message is only to fix the first commit message
 
 ### Methods to fix
 
-1) Amend
+## 1) Amend
 If you wish to correct the previous commit with unstagged changes you can commit your changes to the previous commit. 
 ```	
 git add .
@@ -43,7 +43,7 @@ git commit --amend -C HEAD
 git push --force-with-lease
 ```
 
-2) Rebase
+## 2) Rebase
 If you wish to do more complex fixes, for example, moving commit order. 
 
 Just the last two commits
