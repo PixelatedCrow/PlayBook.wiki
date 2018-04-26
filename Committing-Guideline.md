@@ -24,6 +24,8 @@ https://google.com
 
 ## Squash mistakes
 
+**ONLY ON YOUR FEATURE BRANCH, NEVER ON DEVELOP OR MASTER only merge ever merge none fast fowards**
+
 On a feature branch mistakes that where introduced should be squashed into the commit that created the mistake.
 
 **Bad Example **
