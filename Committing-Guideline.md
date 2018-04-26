@@ -52,3 +52,36 @@ Your branch compared to remote develop
 git rebase origin/develop -i
 ```
 
+In our example, we see the following messages 
+
+```
+pick 107b990 [Readme] Correct the title in the readme file
+pick 65283e5 [Readme] Correct Title
+```
+
+We want to squash the second commit (65283e5) into the first (107b990). As we don't need the second commit message or to reword anything after the squash we will use the **fixup** command (or just f).
+
+```
+pick 107b990 [Readme] Correct the title in the readme file
+fixup 65283e5 [Readme] Correct Title
+```
+Once you finish editing in your text editor save the file and git will execute the rebase.
+
+Pushing will fail!
+```
+➜  example release/april_w3-First_working_version ✓ git push
+To github.com:PixelatedCrow/example.git
+ ! [rejected]        release/april_w3-First_working_version -> release/april_w3-First_working_version (non-fast-forward)
+error: failed to push some refs to 'git@github.com:PixelatedCrow/example.git'
+hint: Updates were rejected because the tip of your current branch is behind
+hint: its remote counterpart. Integrate the remote changes (e.g.
+hint: 'git pull ...') before pushing again.
+hint: See the 'Note about fast-forwards' in 'git push --help' for details.
+```
+
+This is because your local history has been rewritten and commit hashes are different. 
+
+```
+git push --force-with-lease
+```
+
