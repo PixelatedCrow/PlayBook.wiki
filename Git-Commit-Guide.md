@@ -39,7 +39,7 @@ The second commit message is only to fix the first commit message
 If you wish to correct the previous commit with unstagged changes you can commit your changes to the previous commit. 
 ```	
 git add .
-git commit --amend -C HEAD -S
+git commit --amend -C HEAD
 git push --force-with-lease
 ```
 
