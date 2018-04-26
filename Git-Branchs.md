@@ -1,6 +1,6 @@
 # GIT
 
-We loosely base our practice of Git Flow
+We loosely base our practices on [Git Flow](https://www.atlassian.com/git/tutorials/comparing-workflows/gitflow-workflow)
 
 ***
 
