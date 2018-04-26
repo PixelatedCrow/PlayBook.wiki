@@ -22,3 +22,10 @@ Enable Users to reset there own password via token
 https://google.com
 ```
 
+## Squash mistakes
+
+On a feature branch mistakes that where introduced should be squashed into the commit that created the mistake.
+
+**Bad Example **
+![Bad Example](https://i.imgur.com/2Andemg.png)
+
