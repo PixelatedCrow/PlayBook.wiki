@@ -8,4 +8,16 @@
 5. If your commit message details has to many points it may be a sign to slip into smaller commits
 6. Consider putting urls to issue trackers in commit message comments
 
+Examples
+
+```
+[Users] Password Reset System
+
+Enable Users to reset there own password via token
+* Form for requesting reset
+* Emailing the user the reset token
+* Form for entering Reset Token and new password
+* Email user informing them of password change
+
+```
 
