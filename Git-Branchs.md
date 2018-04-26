@@ -11,7 +11,7 @@ Each project MUST have two branches from the beginning
 
 ## Develop
 
-All development work MUST be based on this branch
+> All development work MUST be based on this branch
 
 Feature work must be branched off develop 
 
