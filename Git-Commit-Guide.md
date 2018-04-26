@@ -89,3 +89,52 @@ This is because your local history has been rewritten and commit hashes are diff
 git push --force-with-lease
 ```
 
+# Testing Before Committing
+
+> You SHOULD automaticly run tests before commiting
+
+You MUST run your tests before you commit your code to make sure it works locally before pushing it online
+
+edit your `.git/hooks/pre-commit` file
+
+example content
+
+```
+#!/usr/bin/env php
+<?php
+set_time_limit(0);
+require __DIR__ . '/../../vendor/autoload.php';
+
+use Symfony\Component\Process\Process;
+
+$tests =
+    [
+        'bin/phpunit',
+        'bin/phpstan analyse --level=4 -c phpstan.neon src',
+        'bin/php-cs-fixer fix src --diff --dry-run --verbose --rules=@PSR2',
+        'bin/phpdoccheck -d src --skip-classes',
+    ];
+
+foreach ($tests as $test) {
+    $process = new Process("php -d memory_limit=1280M -d max_execution_time=0 $test");
+    $process->setTimeout(null);
+    $process->run(
+        function ($type, $buffer) {
+            if (Process::ERR === $type) {
+                echo "\033[31m".$buffer;
+            } else {
+                echo "\033[32m".$buffer;
+            }
+        }
+    );
+    if ($process->getExitCode() !== 0) {
+        echo "Aborting commit.." . PHP_EOL;
+        exit(1);
+    }
+}
+exit(0);
+
+```
+
+Don't forget to make it executable `chmod +x .git/hooks/pre-commit`
+
