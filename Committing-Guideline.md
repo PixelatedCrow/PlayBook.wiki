@@ -28,7 +28,9 @@ https://google.com
 
 On a feature branch mistakes that where introduced should be squashed into the commit that created the mistake.
 
-**Bad Example **
+**Bad Example**
+The second commit message is only to fix the first commit message
+
 ![Bad Example](https://i.imgur.com/2Andemg.png)
 
 ### Methods to fix
