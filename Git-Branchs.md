@@ -53,6 +53,16 @@ git checkout -b feature/[date/name/sprintname]-(Summary)
 git push --set-upstream origin release/april_w3-First_working_version
 ```
 
-This branch should be deployed to the release server (see CI docs for more details) and a pull request should be openned, a summary of any manaual work required for the deployment MUST be documented. 
+This branch should be deployed to the release server (see CI docs for more details) and a pull request against **master** should be opened, a summary of any manual work required for the deployment MUST be documented. 
 
+The correct labels should be selected
 
+- Priority
+- Status: Review Needed (by Client)
+- Type: Enhancement
+
+The Github Comment should cover what work has been done 
+
+![https://i.imgur.com/glKHTsa.png](PR example)
+
+The branch should get deployed to a staging environment running on near live data. 
