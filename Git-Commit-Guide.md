@@ -146,7 +146,7 @@ Ideally, a normal commit should be pushed when your no longer going to work on a
 
 A WIP commit is a commit that you use to store your changes but is not meant to get merged into production work. Its used as a save point so another developer could carry on your work and save them time.
 
-To reserve a WIP commit
+To reserve a commit back into stagged changes
 ```
 git reset --soft HEAD^
 ```
