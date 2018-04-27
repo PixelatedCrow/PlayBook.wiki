@@ -144,7 +144,7 @@ Don't forget to make it executable `chmod +x .git/hooks/pre-commit`
 
 Ideally, a normal commit should be pushed when your no longer going to work on a feature however its not always possible or it could be the end of the day.
 
-A WIP commit is a commit that you use to store your changes but is not meant to get merged into production work. Its used as a save point so another developer could carry on your work. 
+A WIP commit is a commit that you use to store your changes but is not meant to get merged into production work. Its used as a save point so another developer could carry on your work.
 
 To reserve a WIP commit
 ```
