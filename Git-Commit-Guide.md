@@ -142,9 +142,9 @@ Don't forget to make it executable `chmod +x .git/hooks/pre-commit`
 
 > Developers SHOULD do a WIP commit and push upstream any work that's incomplete when taking a break from work.
 
-Ideally, a normal commit should be pushed when your no longer going to work on a feature however its not always possible or it could be the end of the day.
+Ideally, a normal commit should be pushed when your no longer going to work on a feature however it's not always possible or it could be the end of the day. 
 
-A WIP commit is a commit that you use to store your changes but is not meant to get merged into production work. Its used as a save point so another developer could carry on your work.
+A WIP commit is a commit that you use to store your changes but is not meant to get merged into production work. Its used as a save point so another developer could carry on your work and save them time.
 
 To reserve a WIP commit
 ```
