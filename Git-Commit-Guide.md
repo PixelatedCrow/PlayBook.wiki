@@ -51,7 +51,7 @@ Just the last two commits
 git rebase @~2 -i
 ```
 
-Your branch compared to remote develop
+Or to compare your branch to a remote branch (develop)
 ```
 git rebase origin/develop -i
 ```
