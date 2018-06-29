@@ -99,41 +99,91 @@ edit your `.git/hooks/pre-commit` file
 
 example content
 
-```
+```php
 #!/usr/bin/env php
 <?php
-set_time_limit(0);
-require __DIR__ . '/../../vendor/autoload.php';
+$output = '';
 
 use Symfony\Component\Process\Process;
+
+set_time_limit(0);
+require __DIR__ . '/../../vendor/autoload.php';
 
 $tests =
     [
         'bin/phpunit',
         'bin/phpstan analyse --level=4 -c phpstan.neon src',
         'bin/php-cs-fixer fix src --diff --dry-run --verbose --rules=@PSR2',
-        'bin/phpdoccheck -d src --skip-classes',
+        'bin/phpdoccheck -d src --skip-classes --fail-on-warnings',
+        'bin/phpdoccheck -d app --skip-classes --fail-on-warnings',
     ];
 
-foreach ($tests as $test) {
+function render(array $processes)
+{
+    system('clear');
+    $errors = '';
+    foreach ($processes as $process) {
+        switch ($process['status']) {
+            case 'Success':
+                $colour = "\033[32m";
+                break;
+            case 'Error':
+                $colour = "\033[31m";
+                break;
+            default:
+                $colour = "\033[0m";
+        }
+
+        echo "{$colour}{$process['status']}: {$process['command']}" . PHP_EOL;
+        if($process['errors'] !== null)
+        {
+            $errors .= "\033[31m{$process['command']} : Output" . PHP_EOL . $process['errors'];
+        }
+    }
+    echo $errors;
+
+}
+
+/** @var Process[] $runningProccesses */
+$allProcessInfos = [];
+foreach ($tests as $key => $test) {
+
     $process = new Process("php -d memory_limit=1280M -d max_execution_time=0 $test");
-    $process->setTimeout(null);
-    $process->run(
-        function ($type, $buffer) {
-            if (Process::ERR === $type) {
-                echo "\033[31m".$buffer;
+    $process->start();
+
+    $allProcessInfos[$key] = [
+        'command' => $test,
+        'process' => $process,
+        'status'  => 'Started',
+        'errors'  => null,
+    ];
+    render($allProcessInfos);
+}
+
+while (true) {
+    $stillRunning = false;
+    foreach ($allProcessInfos as $key => $processInfo) {
+        if ($processInfo['status'] === 'Started') {
+            if (!$processInfo['process']->isRunning()) {
+                $allProcessInfos[$key]['status'] = $processInfo['process']->isSuccessful() ? 'Success' : 'Error';
+                $allProcessInfos[$key]['errors'] = $processInfo['process']->isSuccessful() ? null : $processInfo['process']->getOutput();
             } else {
-                echo "\033[32m".$buffer;
+                $stillRunning = true;
             }
         }
-    );
-    if ($process->getExitCode() !== 0) {
-        echo "Aborting commit.." . PHP_EOL;
+    }
+    render($allProcessInfos,false);
+    if (!$stillRunning) {
+        break;
+    }
+    sleep(1);
+}
+
+foreach ($allProcessInfos as $processInfo) {
+    if ($processInfo['status'] === 'Error') {
         exit(1);
     }
 }
-exit(0);
-
 ```
 
 Don't forget to make it executable `chmod +x .git/hooks/pre-commit`
